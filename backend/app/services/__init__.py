@@ -10,6 +10,9 @@ from app.services.flight_briefing import FlightBriefingService
 from app.services.instrument import InstrumentService
 from app.services.calibration import CalibrationService
 from app.services.quality import QualityService
+from app.services.report_plan import ReportPlanService
+from app.services.score_receipt import ScoreReceiptService
+from app.services.reassess_request import ReassessRequestService
 from app.services.archive import ArchiveService
 from app.services.com_audit import ComAuditService
 from app.services.trend_analysis import TrendAnalysisService
@@ -32,6 +35,9 @@ SERVICES: dict[str, BaseModuleService] = {
     "instrument": InstrumentService(),
     "calibration": CalibrationService(),
     "quality": QualityService(),
+    "report_plan": ReportPlanService(),
+    "score_receipt": ScoreReceiptService(),
+    "reassess_request": ReassessRequestService(),
     "archive": ArchiveService(),
     "com_audit": ComAuditService(),
     "trend_analysis": TrendAnalysisService(),

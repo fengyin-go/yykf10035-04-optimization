@@ -24,6 +24,24 @@ def quality_report() -> dict:
     return {"ok": True, "report": report}
 
 
+@router.get("/quality/completeness/{station_code}")
+def period_completeness(station_code: str, period: str) -> dict:
+    """按应报计划+去重口径实时计算某站点某考核时段的完整率。"""
+    quality_svc = SERVICES["quality"]
+    result = quality_svc.period_completeness(station_code, period)
+    return {"ok": True, "data": result}
+
+
+@router.get("/quality/receipts/{receipt_id}/recheck")
+def recheck_score_receipt(receipt_id: int) -> dict:
+    """值班员核对计分回执：交付快照对比当前实报，给出补评资格。"""
+    quality_svc = SERVICES["quality"]
+    result = quality_svc.recheck_receipt(receipt_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="计分回执不存在")
+    return {"ok": True, "data": result}
+
+
 @router.post("/observation/{entry_id}/detect-anomaly")
 def detect_observation_anomaly(entry_id: int) -> dict:
     """对单条观测记录做异常检测。"""
